@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15A7E6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Formulário Mais! seguro e otimizado, com dados salvos apenas no dispositivo.">
+  <title>Mais! Formulário</title>
+  <link rel="icon" href="OIP.webp" type="image/webp" sizes="any">
+  <link rel="shortcut icon" href="OIP.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="OIP.webp">
+  <style>
+    :root{--bg:#f4f7fb;--primary:#15A7E6;--text:#0f172a;--muted:#64748b;--card:#ffffff;--border:#e2e8f0;--success:#16a34a;--danger:#dc2626}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#e9f7ff, #f7fbff) fixed;color:var(--text)}
+    .app{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:env(safe-area-inset-bottom);} 
+    .bar{position:sticky;top:0;z-index:10;width:100%;background:linear-gradient(90deg,#19b4f1,#15A7E6);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 16px}
+    .bar img{width:28px;height:28px;border-radius:6px}
+    .bar h1{font-size:18px;font-weight:700;margin:0;letter-spacing:.2px}
+    .container{width:100%;max-width:480px;padding:16px;padding-bottom:96px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 28px rgba(21,167,230,.14);padding:18px}
+    .section-title{font-size:14px;color:var(--muted);margin:4px 0 12px 4px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .grid .full{grid-column:1/-1}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px 4px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,167,230,.15)}
+    textarea{min-height:92px;resize:vertical}
+    .actions{display:flex;gap:10px;margin-top:14px}
+    .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:var(--primary);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .05s ease,opacity .2s}
+    .btn:active{transform:scale(.99)}
+    .btn.secondary{background:#fff;color:var(--text);border-color:var(--border)}
+    .btn.danger{background:var(--danger)}
+    .status{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--muted)}
+    .dot.saved{background:var(--success)}
+    .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+    .footer{opacity:.8;text-align:center;font-size:12px;margin:18px 0}
+    .trust{display:flex;align-items:center;gap:10px;background:#e8f6ff;border:1px solid #cfe9fb;color:#0f172a;padding:10px 12px;border-radius:12px;margin:12px 0}
+    .trust svg{flex-shrink:0}
+    .checkbox{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed var(--border);border-radius:12px}
+    .helper{font-size:12px;color:var(--muted);margin-top:6px}
+    .input-group{display:flex;gap:8px;align-items:center}
+    .btn.smol{padding:10px 12px;font-size:14px}
+    input:invalid,select:invalid,textarea:invalid{border-color:#f59e0b}
+    input:valid,select:valid,textarea:valid{border-color:#86efac}
+    .bottomBar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(10px);border-top:1px solid var(--border);z-index:20}
+    .bottomInner{max-width:480px;margin:0 auto;display:flex;gap:10px}
+    @media (max-width:520px){.actions{display:none}}
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#0b1020;--text:#e6edf7;--muted:#93a4bf;--card:#0f162d;--border:#1f2a44}
+      body{background:linear-gradient(180deg,#0b1626,#0f162d)}
+      .btn.secondary{background:var(--card);color:var(--text)}
+      .trust{background:#0b1c2e;border-color:#12233c;color:#e6edf7}
+      .bottomBar{background:rgba(15,22,45,.85)}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bar">
+      <img src="OIP.webp" alt="Mais!">
+      <h1>Mais! Formulário</h1>
+    </div>
+    <div class="container">
+      <div class="trust">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2" stroke="#0f172a" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="#15A7E6" opacity=".15" stroke="#15A7E6"/></svg>
+        <div>Seus dados ficam salvos apenas neste dispositivo.</div>
+      </div>
+      <div class="card">
+        <div class="section-title">Preencha seus dados</div>
+        <form id="form" autocomplete="on">
+          <div class="grid">
+            <div class="full">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome" inputmode="text" minlength="3" required>
+            </div>
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="exemplo@mais.com" inputmode="email">
+            </div>
+            <div>
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" inputmode="tel" pattern="^\(\d{2}\)\s\d{4,5}-\d{4}$" required>
+              <div class="helper">Formato: (DD) 00000-0000</div>
+            </div>
+            <div>
+              <label for="nascimento">Nascimento</label>
+              <input id="nascimento" name="nascimento" type="date">
+            </div>
+            <div>
+              <label for="cpf">CPF</label>
+              <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00" inputmode="numeric" pattern="^\d{3}\.\d{3}\.\d{3}-\d{2}$" required>
+              <div class="helper">Ex.: 000.000.000-00</div>
+            </div>
+            <div class="full">
+              <label for="endereco">Endereço</label>
+              <input id="endereco" name="endereco" type="text" placeholder="Rua, número, bairro" inputmode="text">
+            </div>
+            <div>
+              <label for="cidade">Cidade</label>
+              <input id="cidade" name="cidade" type="text" placeholder="Sua cidade" inputmode="text">
+            </div>
+            <div>
+              <label for="estado">Estado</label>
+              <select id="estado" name="estado">
+                <option value="">Selecionar</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div>
+              <label for="cep">CEP</label>
+              <input id="cep" name="cep" type="text" placeholder="00000-000" inputmode="numeric" pattern="^\d{5}-\d{3}$">
+              <div class="helper">Ex.: 00000-000</div>
+            </div>
+            <div class="full">
+              <label for="observacoes">Observações</label>
+              <textarea id="observacoes" name="observacoes" placeholder="Informações adicionais"></textarea>
+            </div>
+            <div class="full">
+              <label for="pix_tipo">Tipo de chave PIX</label>
+              <select id="pix_tipo" name="pix_tipo" required>
+                <option value="">Selecionar</option>
+                <option value="evp">Aleatória (EVP)</option>
+                <option value="cpf">CPF</option>
+                <option value="cnpj">CNPJ</option>
+                <option value="email">E-mail</option>
+                <option value="telefone">Telefone</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="pix">Chave PIX</label>
+              <div class="input-group">
+                <input id="pix" name="pix" type="text" placeholder="Informe a chave" required>
+                <button type="button" class="btn secondary smol" id="btnPixCopiar" aria-label="Copiar chave PIX">Copiar</button>
+              </div>
+              <div class="helper" id="pixHelp">Selecione o tipo e informe sua chave.</div>
+            </div>
+          </div>
+          <div class="checkbox">
+            <input type="checkbox" id="aceite" name="aceite" required>
+            <label for="aceite">Li e aceito os termos de uso e privacidade</label>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="btnSalvar">Salvar</button>
+            <button type="button" class="btn secondary" id="btnExportar">Exportar JSON</button>
+            <button type="button" class="btn danger" id="btnLimpar">Limpar</button>
+          </div>
+          <div class="status" id="status">
+            <span class="dot" id="dot"></span>
+            <span id="statusText">Não salvo</span>
+          </div>
+        </form>
+      </div>
+      <div class="footer">Seus dados ficam salvos neste dispositivo.</div>
+    </div>
+    <div class="toast" id="toast">Dados salvos</div>
+    <div class="bottomBar">
+      <div class="bottomInner">
+        <button type="button" class="btn" id="btnSalvarBottom">Salvar</button>
+        <button type="button" class="btn secondary" id="btnExportarBottom">Exportar</button>
+        <button type="button" class="btn danger" id="btnLimparBottom">Limpar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY = 'mais_app_form';
+    const form = document.getElementById('form');
+    const btnSalvar = document.getElementById('btnSalvar');
+    const btnExportar = document.getElementById('btnExportar');
+    const btnLimpar = document.getElementById('btnLimpar');
+    const btnSalvarBottom = document.getElementById('btnSalvarBottom');
+    const btnExportarBottom = document.getElementById('btnExportarBottom');
+    const btnLimparBottom = document.getElementById('btnLimparBottom');
+    const toast = document.getElementById('toast');
+    const dot = document.getElementById('dot');
+    const statusText = document.getElementById('statusText');
+    const telefone = document.getElementById('telefone');
+    const cpf = document.getElementById('cpf');
+    const cep = document.getElementById('cep');
+    const pixTipo = document.getElementById('pix_tipo');
+    const pix = document.getElementById('pix');
+    const btnPixCopiar = document.getElementById('btnPixCopiar');
+    const pixHelp = document.getElementById('pixHelp');
+
+    function showToast(text){toast.textContent=text;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+    function setSavedState(saved){dot.classList.toggle('saved',saved);statusText.textContent=saved?'Salvo':'Não salvo'}
+    function serialize(){const data={};Array.from(form.elements).forEach(el=>{if(!el.name) return; if(el.type==='checkbox') data[el.name]=el.checked; else data[el.name]=el.value});return data}
+    function hydrate(data){Object.entries(data||{}).forEach(([k,v])=>{const el=form.elements.namedItem(k);if(!el) return; if(el.type==='checkbox') el.checked=!!v; else el.value=v})}
+    function save(){if(!form.reportValidity()){showToast('Corrija os campos');return} const data=serialize();localStorage.setItem(STORAGE_KEY,JSON.stringify(data));setSavedState(true);showToast('Dados salvos')}
+    function load(){const raw=localStorage.getItem(STORAGE_KEY);if(!raw){setSavedState(false);return} try{const data=JSON.parse(raw);hydrate(data);setSavedState(true)}catch{setSavedState(false)}}
+    function exportJson(){const data=serialize();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dados-mais.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+    function clearAll(){localStorage.removeItem(STORAGE_KEY);form.reset();setSavedState(false);showToast('Dados limpos')}
+    function digits(s){return (s||'').replace(/\D+/g,'')}
+    function formatPhone(v){const d=digits(v).slice(0,11);return d.length>10? d.replace(/^(\d{2})(\d{5})(\d{4}).*/,'($1) $2-$3') : d.replace(/^(\d{2})(\d{4})(\d{0,4}).*/,'($1) $2-$3')}
+    function formatCPF(v){const d=digits(v).slice(0,11);return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{0,2}).*/,'$1.$2.$3-$4')}
+    function formatCEP(v){const d=digits(v).slice(0,8);return d.replace(/^(\d{5})(\d{0,3}).*/,'$1-$2')}
+    function formatCNPJ(v){const d=digits(v).slice(0,14);return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,'$1.$2.$3/$4-$5')}
+    async function copy(text){if(navigator.clipboard){await navigator.clipboard.writeText(text);return true} const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}
+    function setPixValidators(){const t=pixTipo.value;let help='Selecione o tipo e informe sua chave.';pix.type='text';pix.inputMode='text';pix.pattern='';pix.placeholder='Informe a chave';if(t==='evp'){help='Informe a chave aleatória (UUIDv4)';pix.inputMode='text';pix.pattern='^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'} else if(t==='cpf'){help='Formato: 000.000.000-00';pix.inputMode='numeric';pix.pattern='^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$'} else if(t==='cnpj'){help='Formato: 00.000.000/0000-00';pix.inputMode='numeric';pix.pattern='^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$'} else if(t==='email'){help='Digite seu e-mail associado ao Pix';pix.type='email';pix.inputMode='email'} else if(t==='telefone'){help='Formato: (DD) 00000-0000';pix.inputMode='tel';pix.pattern='^\\(\\d{2}\\)\\s\\d{4,5}-\\d{4}$'} pixHelp.textContent=help}
+
+    load();
+    btnSalvar.disabled = !form.checkValidity();
+    btnSalvarBottom.disabled = !form.checkValidity();
+    form.addEventListener('input',()=>{setSavedState(false);const ok=form.checkValidity();btnSalvar.disabled = !ok;btnSalvarBottom.disabled = !ok});
+    telefone.addEventListener('input',e=>{e.target.value=formatPhone(e.target.value)});
+    cpf.addEventListener('input',e=>{e.target.value=formatCPF(e.target.value)});
+    cep.addEventListener('input',e=>{e.target.value=formatCEP(e.target.value)});
+    pixTipo.addEventListener('change',()=>{setPixValidators();setSavedState(false)});
+    pix.addEventListener('input',e=>{const t=pixTipo.value;if(t==='cpf'){e.target.value=formatCPF(e.target.value)} else if(t==='cnpj'){e.target.value=formatCNPJ(e.target.value)} else if(t==='telefone'){e.target.value=formatPhone(e.target.value)} else if(t==='evp'){e.target.value=e.target.value.toLowerCase()}});
+    btnPixCopiar.addEventListener('click',async()=>{if(!pix.value){showToast('Informe a chave primeiro');return} const ok=await copy(pix.value);showToast(ok?'Chave copiada':'Falha ao copiar')});
+    btnSalvar.addEventListener('click',save);
+    btnSalvarBottom.addEventListener('click',save);
+    btnExportar.addEventListener('click',exportJson);
+    btnExportarBottom.addEventListener('click',exportJson);
+    btnLimpar.addEventListener('click',clearAll);
+    btnLimparBottom.addEventListener('click',clearAll);
+  </script>
+</body>
+</html>
